@@ -542,7 +542,7 @@ async function signOut(){
   }
 }
 
-function updateAuthDisplay(session)if(signedIn) loadPlans();{
+function updateAuthDisplay(session){
   const signedIn=!!session;
 
   $('authStatus').textContent=signedIn
@@ -555,6 +555,7 @@ function updateAuthDisplay(session)if(signedIn) loadPlans();{
 
   if(signedIn){
     $('authMessage').textContent='Your FITFORGE account is ready.';
+    loadPlans();
   }
 }
 
