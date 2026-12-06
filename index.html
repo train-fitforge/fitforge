@@ -542,7 +542,7 @@ async function signOut(){
   }
 }
 
-function updateAuthDisplay(session){
+function updateAuthDisplay(session)if(signedIn) loadPlans();{
   const signedIn=!!session;
 
   $('authStatus').textContent=signedIn
