@@ -256,6 +256,19 @@ const SUPABASE_KEY = 'sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
+async function protectDashboard(){
+  const {data:{session},error}=await supabaseClient.auth.getSession();
+
+  if(error || !session){
+    window.location.href='index.html';
+    return;
+  }
+
+  document.body.style.visibility='visible';
+}
+
+document.body.style.visibility='hidden';
+protectDashboard();
 );
 let currentPlan=[];
 const daysNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
