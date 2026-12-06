@@ -134,7 +134,18 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
   </div>
 </section>
   <section id="results">
-    <div class="section-head"><div><div class="eyebrow">Your plan</div><h2 id="planTitle">Your training week</h2><p id="planSummary"></p></div><div class="result-actions"><button class="smallbtn" id="print">Print / Save PDF</button><button class="smallbtn" id="regenerate">Regenerate</button></div></div>
+    <div class="section-head">
+  <div>
+    <div class="eyebrow">Your plan</div>
+    <h2 id="planTitle">Your training week</h2>
+    <p id="planSummary"></p>
+  </div>
+  <div class="result-actions">
+    <button class="smallbtn" id="savePlan">Save My Plan</button>
+    <button class="smallbtn" id="print">Print / Save PDF</button>
+    <button class="smallbtn" id="regenerate">Regenerate</button>
+  </div>
+</div>
     <div class="panel">
       <div class="results-top"><div><b>Weekly progress</b><div class="sub" id="progressText" style="margin:3px 0 0">0 of 0 sessions completed</div></div><span class="pill" id="progressPct">0%</span></div>
       <div class="progressbar"><div id="progressFill"></div></div>
