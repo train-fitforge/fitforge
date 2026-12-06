@@ -306,7 +306,19 @@ if(age>=65)sets=Math.min(sets,2);
  return exercises.slice(0,duration<=20?4:duration<=30?5:7);
 }
 function generate(){
- const goal=$('goal').value,level=$('level').value,eq=$('equipment').value,days=+$('days').value,duration=+$('duration').value,age=Number($('age').value),focus=$('focus').value.trim();
+const goal=$('goal').value,
+level=$('level').value,
+eq=$('equipment').value,
+selectedDays=[...document.querySelectorAll('input[name="workoutDays"]:checked')].map(input=>input.value),
+days=selectedDays.length,
+duration=+$('duration').value,
+age=Number($('age').value),
+focus=$('focus').value.trim();
+
+if(days===0){
+  alert('Please select at least one workout day.');
+  return;
+}
 
 if (!Number.isInteger(age) || age < 13 || age > 100) {
   alert("Please enter an age between 13 and 100.");
