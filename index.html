@@ -169,8 +169,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
 </div>
 </main>
 <footer><div class="wrap foot"><div><b style="color:var(--text);letter-spacing:.12em">FITFORGE</b><br>Train smart. Build steadily.</div><div>© <span id="year"></span> FitForge. Demo website.</div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+
+const SUPABASE_URL = 'https://wlyazaalftjyrgupjgpu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 let currentPlan=[];
 const daysNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const pools={
