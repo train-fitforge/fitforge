@@ -479,6 +479,8 @@ async function deletePlan(id){
   loadPlans();
 }
 $('generate').addEventListener('click',generate);
+$('savePlan').addEventListener('click',savePlan);
+$('refreshPlans').addEventListener('click',loadPlans);
 $('regenerate').addEventListener('click',generate);
 $('print').addEventListener('click',()=>window.print());
 
