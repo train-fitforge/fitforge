@@ -369,6 +369,115 @@ function updateProgress(){
  $('progressText').textContent=`${n} of ${total} sessions completed`;$('progressPct').textContent=pct+'%';$('progressFill').style.width=pct+'%';
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function savePlan(){
+  if(!currentPlan.length){
+    alert('Generate a workout plan first.');
+    return;
+  }
+
+  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
+
+  if(userError||!user){
+    alert('Please sign in before saving a plan.');
+    return;
+  }
+
+  const {error}=await supabaseClient
+    .from('workout_plans')
+    .insert({
+      user_id:user.id,
+      title:$('planTitle').textContent,
+      plan:currentPlan,
+      completed_days:JSON.parse(localStorage.getItem('fitforge_done')||'{}')
+    });
+
+  if(error){
+    alert('Could not save plan: '+error.message);
+    return;
+  }
+
+  alert('Your workout plan has been saved!');
+  loadPlans();
+}
+
+async function loadPlans(){
+  const container=$('savedPlans');
+  const {data:{user}}=await supabaseClient.auth.getUser();
+
+  if(!user){
+    container.textContent='Sign in to see your saved workout plans.';
+    return;
+  }
+
+  container.textContent='Loading your plans...';
+
+  const {data,error}=await supabaseClient
+    .from('workout_plans')
+    .select('id,title,plan,completed_days,created_at')
+    .eq('user_id',user.id)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    container.textContent='Could not load plans: '+error.message;
+    return;
+  }
+
+  container.replaceChildren();
+
+  if(!data.length){
+    container.textContent='You have no saved plans yet.';
+    return;
+  }
+
+  data.forEach(saved=>{
+    const card=document.createElement('div');
+    card.className='day';
+
+    const heading=document.createElement('h3');
+    heading.textContent=saved.title;
+
+    const loadButton=document.createElement('button');
+    loadButton.className='smallbtn';
+    loadButton.textContent='Load plan';
+    loadButton.addEventListener('click',()=>{
+      currentPlan=saved.plan;
+      $('planTitle').textContent=saved.title;
+      $('planSummary').textContent='Loaded from your saved plans.';
+      localStorage.setItem('fitforge_done',JSON.stringify(saved.completed_days||{}));
+      renderPlan();
+      $('results').style.display='block';
+      $('results').scrollIntoView({behavior:'smooth'});
+    });
+
+    const deleteButton=document.createElement('button');
+    deleteButton.className='smallbtn';
+    deleteButton.textContent='Delete';
+    deleteButton.addEventListener('click',()=>deletePlan(saved.id));
+
+    card.append(heading,loadButton,deleteButton);
+    container.appendChild(card);
+  });
+}
+
+async function deletePlan(id){
+  if(!confirm('Delete this saved plan?'))return;
+
+  const {data:{user}}=await supabaseClient.auth.getUser();
+  if(!user)return;
+
+  const {error}=await supabaseClient
+    .from('workout_plans')
+    .delete()
+    .eq('id',id)
+    .eq('user_id',user.id);
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  loadPlans();
+}
 $('generate').addEventListener('click',generate);
 $('regenerate').addEventListener('click',generate);
 $('print').addEventListener('click',()=>window.print());
