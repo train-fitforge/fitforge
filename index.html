@@ -319,8 +319,96 @@ function updateProgress(){
  $('progressText').textContent=`${n} of ${total} sessions completed`;$('progressPct').textContent=pct+'%';$('progressFill').style.width=pct+'%';
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('generate').addEventListener('click',generate);$('regenerate').addEventListener('click',generate);$('print').addEventListener('click',()=>window.print());
-$('premiumBtn').addEventListener('click',()=>{$('premiumMsg').textContent='Premium checkout is not connected yet. This demo does not collect email addresses or payments.';});
+$('generate').addEventListener('click',generate);
+$('regenerate').addEventListener('click',generate);
+$('print').addEventListener('click',()=>window.print());
+
+async function signUp(){
+  const email=$('authEmail').value.trim();
+  const password=$('authPassword').value;
+
+  if(!email||!password){
+    $('authMessage').textContent='Enter your email and password first.';
+    return;
+  }
+
+  $('authMessage').textContent='Creating your account...';
+
+  const {data,error}=await supabaseClient.auth.signUp({
+    email,
+    password
+  });
+
+  if(error){
+    $('authMessage').textContent=error.message;
+    return;
+  }
+
+  $('authMessage').textContent=data.session
+    ? 'Account created successfully!'
+    : 'Account created! Check your email for a confirmation link before signing in.';
+}
+
+async function signIn(){
+  const email=$('authEmail').value.trim();
+  const password=$('authPassword').value;
+
+  if(!email||!password){
+    $('authMessage').textContent='Enter your email and password first.';
+    return;
+  }
+
+  $('authMessage').textContent='Signing in...';
+
+  const {error}=await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    $('authMessage').textContent=error.message;
+    return;
+  }
+
+  $('authMessage').textContent='You are signed in!';
+}
+
+async function signOut(){
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error){
+    $('authMessage').textContent=error.message;
+  }
+}
+
+function updateAuthDisplay(session){
+  const signedIn=!!session;
+
+  $('authStatus').textContent=signedIn
+    ? 'Signed in: '+session.user.email
+    : 'You are not signed in';
+
+  $('signUpBtn').style.display=signedIn?'none':'inline-block';
+  $('signInBtn').style.display=signedIn?'none':'inline-block';
+  $('signOutBtn').style.display=signedIn?'inline-block':'none';
+
+  if(signedIn){
+    $('authMessage').textContent='Your FITFORGE account is ready.';
+  }
+}
+
+$('signUpBtn').addEventListener('click',signUp);
+$('signInBtn').addEventListener('click',signIn);
+$('signOutBtn').addEventListener('click',signOut);
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  updateAuthDisplay(session);
+});
+
+supabaseClient.auth.getSession().then(({data})=>{
+  updateAuthDisplay(data.session);
+});
+
 $('year').textContent=new Date().getFullYear();
 </script>
 </body>
