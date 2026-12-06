@@ -57,7 +57,10 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
           <div class="field"><label for="equipment">Available equipment</label><select id="equipment"><option value="body">Bodyweight only</option><option value="home">Home equipment (bands/dumbbells)</option><option value="gym">Full gym</option><option value="mixed">Mix of home and gym</option></select></div>
           <div class="field"><label for="days">Training days per week</label><select id="days"><option value="2">2 days</option><option value="3">3 days</option><option value="4" selected>4 days</option><option value="5">5 days</option><option value="6">6 days</option></select></div>
           <div class="field"><label for="duration">Time per workout</label><select id="duration"><option value="20">About 20 minutes</option><option value="30" selected>About 30 minutes</option><option value="45">About 45 minutes</option><option value="60">About 60 minutes</option></select></div>
-          <div class="field"><label for="age">Age range</label><select id="age"><option value="teen">Under 18</option><option value="adult" selected>18–64</option><option value="older">65+</option></select></div>
+         <div class="field">
+  <label for="age">Your age</label>
+  <input id="age" type="number" min="13" max="100" step="1" placeholder="Enter your age" required>
+</div>
           <div class="field wide"><label for="focus">Optional focus (e.g. push-ups, running, balance)</label><input id="focus" maxlength="70" placeholder="Add a skill or area to emphasize"></div>
         </div>
         <button class="btn generate" id="generate">Generate my workout plan ✦</button>
