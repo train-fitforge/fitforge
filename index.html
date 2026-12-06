@@ -204,8 +204,8 @@ function shufflePick(arr,n){let a=[...arr].sort(()=>Math.random()-.5);return a.s
 function pickPool(eq,cat){let key=eq==='mixed'?(Math.random()<.5?'body':'home'):eq;return pools[key][cat]||pools.body[cat]}
 function buildSession(type,eq,level,goal,duration,age){
  let sets=level==='beginner'?2:level==='intermediate'?3:3;
- if(age==='teen')sets=Math.min(sets,2);
- if(age==='older')sets=Math.min(sets,2);
+ if(age<18)sets=Math.min(sets,2);
+if(age>=65)sets=Math.min(sets,2);
  let n=duration<=20?2:duration<=30?3:4;
  let cats=type==='Full body'?['legs','push','pull','core']:type==='Upper body'?['push','pull','core']:type==='Lower body'?['legs','core']:type==='Mobility & easy cardio'?['mobility','cardio']:['legs','push','pull','core'];
  if(goal==='mobility')cats=['mobility','mobility','core'];
