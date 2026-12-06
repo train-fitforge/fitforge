@@ -116,7 +116,22 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
       </div>
     </div>
   </section>
+<section id="myPlans">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">Your saved workouts</div>
+      <h2>My Plans</h2>
+      <p>Your workouts saved to your FITFORGE account.</p>
+    </div>
+    <button class="btn secondary" id="refreshPlans">Refresh plans</button>
+  </div>
 
+  <div class="panel">
+    <div id="savedPlans" class="empty">
+      Sign in to see your saved workout plans.
+    </div>
+  </div>
+</section>
   <section id="results">
     <div class="section-head"><div><div class="eyebrow">Your plan</div><h2 id="planTitle">Your training week</h2><p id="planSummary"></p></div><div class="result-actions"><button class="smallbtn" id="print">Print / Save PDF</button><button class="smallbtn" id="regenerate">Regenerate</button></div></div>
     <div class="panel">
