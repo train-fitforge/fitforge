@@ -220,7 +220,13 @@ function buildSession(type,eq,level,goal,duration,age){
  return exercises.slice(0,duration<=20?4:duration<=30?5:7);
 }
 function generate(){
- const goal=$('goal').value,level=$('level').value,eq=$('equipment').value,days=+$('days').value,duration=+$('duration').value,age=$('age').value,focus=$('focus').value.trim();
+ const goal=$('goal').value,level=$('level').value,eq=$('equipment').value,days=+$('days').value,duration=+$('duration').value,age=Number($('age').value),focus=$('focus').value.trim();
+
+if (!Number.isInteger(age) || age < 13 || age > 100) {
+  alert("Please enter an age between 13 and 100.");
+  $('age').focus();
+  return;
+}
  const labels={strength:'Build strength',muscle:'Build muscle',fitness:'General fitness',athletic:'Sports performance',calisthenics:'Calisthenics skills',mobility:'Mobility & flexibility'};
  let templates;
  if(days===2)templates=['Full body','Full body'];
