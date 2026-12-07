@@ -628,8 +628,20 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
   updateAuthDisplay(session);
 });
 
-supabaseClient.auth.getSession().then(({data})=>{
-  updateAuthDisplay(data.session);
+supabaseClient.auth.getSession().then(({data,error})=>{
+  if(error){
+    $('profileEmail').textContent='Error loading account: '+error.message;
+    return;
+  }
+
+  if(!data.session){
+    window.location.replace('index.html');
+    return;
+  }
+
+  $('profileEmail').textContent=data.session.user.email;
+}).catch(error=>{
+  $('profileEmail').textContent='Error: '+error.message;
 });
 
 $('year').textContent=new Date().getFullYear();
