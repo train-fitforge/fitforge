@@ -594,31 +594,7 @@ $('refreshPlans').addEventListener('click',loadPlans);
 $('regenerate').addEventListener('click',generate);
 $('print').addEventListener('click',()=>window.print());
 
-async function signUp(){
-  const email=$('authEmail').value.trim();
-  const password=$('authPassword').value;
 
-  if(!email||!password){
-    $('authMessage').textContent='Enter your email and password first.';
-    return;
-  }
-
-  $('authMessage').textContent='Creating your account...';
-
-  const {data,error}=await supabaseClient.auth.signUp({
-    email,
-    password
-  });
-
-  if(error){
-    $('authMessage').textContent=error.message;
-    return;
-  }
-
-  $('authMessage').textContent=data.session
-    ? 'Account created successfully!'
-    : 'Account created! Check your email for a confirmation link before signing in.';
-}
 
 
 
