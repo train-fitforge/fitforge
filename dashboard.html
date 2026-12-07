@@ -354,7 +354,7 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
+alert('Supabase connected and script started!');
 async function protectDashboard(){
   const {data:{session},error}=await supabaseClient.auth.getSession();
 
