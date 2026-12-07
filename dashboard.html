@@ -661,9 +661,16 @@ function updateAuthDisplay(session){
   $('profileEmail').textContent=session.user.email;
 }
 
-$('signUpBtn').addEventListener('click',signUp);
-$('signInBtn').addEventListener('click',signIn);
-$('signOutBtn').addEventListener('click',signOut);
+$('signOutBtn').addEventListener('click',async()=>{
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  window.location.href='index.html';
+});
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
   updateAuthDisplay(session);
