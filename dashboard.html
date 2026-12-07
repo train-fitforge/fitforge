@@ -609,14 +609,19 @@ function updateAuthDisplay(session){
 }
 
 $('signOutBtn').addEventListener('click',async()=>{
-  const {error}=await supabaseClient.auth.signOut();
+  $('signOutBtn').textContent='Signing out...';
+  $('signOutBtn').disabled=true;
+
+  const {error}=await supabaseClient.auth.signOut({scope:'local'});
 
   if(error){
-    alert(error.message);
+    alert('Sign out failed: '+error.message);
+    $('signOutBtn').textContent='Sign Out';
+    $('signOutBtn').disabled=false;
     return;
   }
 
-  window.location.href='index.html';
+  window.location.replace('index.html');
 });
 
 supabaseClient.auth.onAuthStateChange((event,session)=>{
