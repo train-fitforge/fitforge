@@ -598,13 +598,6 @@ $('print').addEventListener('click',()=>window.print());
 
 
 
-async function signOut(){
-  const {error}=await supabaseClient.auth.signOut();
-
-  if(error){
-    $('authMessage').textContent=error.message;
-  }
-}
 
 function updateAuthDisplay(session){
   if(!session){
