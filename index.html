@@ -104,9 +104,15 @@ const client=window.supabase.createClient(
 const message=document.getElementById('message');
 
 async function checkSession(){
-  const {data:{session}}=await client.auth.getSession();
+  const {data:{session},error}=await client.auth.getSession();
+
+  if(error){
+    message.textContent='Could not check your login. Please try again.';
+    return;
+  }
+
   if(session){
-    window.location.href='dashboard.html';
+    window.location.replace('dashboard.html');
   }
 }
 
