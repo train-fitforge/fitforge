@@ -54,38 +54,16 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);f
       <div class="statgrid"><div class="stat"><strong>7</strong><small>DAY SCHEDULE</small></div><div class="stat"><strong>6</strong><small>GOAL TYPES</small></div><div class="stat"><strong>0$</strong><small>TO GET STARTED</small></div></div>
     </div>
   </div>
-<section id="account">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Your FITFORGE account</div>
-        <h2>Sign in or create an account</h2>
-        <p>Accounts will let you access your saved workout plans.</p>
-      </div>
+<section id="profile">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">YOUR ACCOUNT</div>
+      <h2>My Profile</h2>
+      <p id="profileEmail">Loading account...</p>
     </div>
-
-    <div class="panel">
-      <h3 id="authStatus">You are not signed in</h3>
-      <p class="sub" id="authMessage">Create an account or sign in with your email.</p>
-
-      <div class="formgrid">
-        <div class="field wide">
-          <label for="authEmail">Email address</label>
-          <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
-        </div>
-
-        <div class="field wide">
-          <label for="authPassword">Password</label>
-          <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters">
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn" id="signUpBtn">Create account</button>
-        <button class="btn secondary" id="signInBtn">Sign in</button>
-        <button class="btn secondary" id="signOutBtn" style="display:none">Sign out</button>
-      </div>
-    </div>
-  </section>
+    <button class="btn secondary" id="signOutBtn">Sign Out</button>
+  </div>
+</section>
   <section id="generator">
     <div class="section-head"><div><div class="eyebrow">Start here</div><h2>Your workout generator</h2><p>Choose your preferences and generate a plan in seconds.</p></div><span class="pill">FREE TOOL</span></div>
     <div class="grid">
