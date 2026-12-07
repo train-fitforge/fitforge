@@ -653,20 +653,12 @@ async function signOut(){
 }
 
 function updateAuthDisplay(session){
-  const signedIn=!!session;
-
-  $('authStatus').textContent=signedIn
-    ? 'Signed in: '+session.user.email
-    : 'You are not signed in';
-
-  $('signUpBtn').style.display=signedIn?'none':'inline-block';
-  $('signInBtn').style.display=signedIn?'none':'inline-block';
-  $('signOutBtn').style.display=signedIn?'inline-block':'none';
-
-  if(signedIn){
-    $('authMessage').textContent='Your FITFORGE account is ready.';
-    loadPlans();
+  if(!session){
+    window.location.href='index.html';
+    return;
   }
+
+  $('profileEmail').textContent=session.user.email;
 }
 
 $('signUpBtn').addEventListener('click',signUp);
