@@ -2,183 +2,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FITFORGE | Sign In</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:#090d0b;
-  color:#f4f7f4;
-  font-family:Arial,sans-serif;
-  padding:20px;
-}
-.panel{
-  width:100%;
-  max-width:420px;
-  background:#141b17;
-  border:1px solid #29362d;
-  border-radius:18px;
-  padding:35px;
-}
-.logo{
-  color:#b5ff55;
-  font-size:30px;
-  font-weight:900;
-  letter-spacing:2px;
-  text-align:center;
-}
-.subtitle{
-  text-align:center;
-  color:#a4afa7;
-  margin:10px 0 30px;
-}
-h2{margin-bottom:8px}
-input{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  border:1px solid #344239;
-  border-radius:9px;
-  background:#0b110d;
-  color:white;
-  font-size:15px;
-}
-button{
-  width:100%;
-  padding:14px;
-  margin-top:12px;
-  border:0;
-  border-radius:9px;
-  background:#b5ff55;
-  color:#10170c;
-  font-weight:bold;
-  font-size:15px;
-  cursor:pointer;
-}
-.secondary{
-  background:#26332a;
-  color:white;
-}
-#message{
-  color:#b5ff55;
-  font-size:14px;
-  line-height:1.5;
-  margin-top:18px;
-  text-align:center;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITFORGE | Build Your Strength</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="panel">
-  <div class="logo">FITFORGE</div>
-  <p class="subtitle">BUILD YOUR STRONGER SELF</p>
 
-  <h2>Welcome back</h2>
-  <p style="color:#a4afa7">Sign in or create your free account.</p>
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">FIT<span>FORGE</span></a>
+    <nav class="nav-links">
+      <a class="active" href="index.html">Home</a>
+      <a href="generator.html">Generator</a>
+      <a href="plans.html">My Plans</a>
+      <a href="membership.html">Membership</a>
+      <a href="login.html">Account</a>
+    </nav>
+  </div>
+</header>
 
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
+<main>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Your training starts here</div>
+      <h1>Build strength.<br><span>Become stronger.</span></h1>
+      <p>
+        Create personalized workout plans, track your progress,
+        and work toward your fitness goals with FITFORGE.
+      </p>
+      <a class="btn" href="generator.html">Create My Workout</a>
+      <a class="btn secondary" href="login.html">Get Started</a>
+    </div>
+  </section>
 
-  <button id="signIn">Sign In</button>
-  <button id="signUp" class="secondary">Create Account</button>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">What FITFORGE offers</div>
+        <h2>Everything you need to train</h2>
+        <p>One place to plan, save, and improve your workouts.</p>
+      </div>
 
-  <p id="message"></p>
-</div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">🏋️</div>
+          <h3>Workout Generator</h3>
+          <p>Create workout plans based on your goals, experience, equipment, and schedule.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📋</div>
+          <h3>My Plans</h3>
+          <p>Save your workouts and come back to them whenever you need.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <h3>Track Progress</h3>
+          <p>Keep working toward your goals and build consistent training habits.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Train Your Way</h3>
+          <p>Explore strength training, calisthenics, gym workouts, and more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="text-align:center;padding:45px">
+        <div class="eyebrow">Ready to begin?</div>
+        <h2>Start building your next workout.</h2>
+        <p class="muted" style="margin:12px 0 22px">
+          Your goals. Your plan. Your progress.
+        </p>
+        <a class="btn" href="login.html">Create Your Account</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    © <span id="year"></span> FITFORGE. Keep building.
+  </div>
+</footer>
 
 <script>
-const SUPABASE_URL='https://wlyazaalftjyrgupjgpu.supabase.co';
-const SUPABASE_KEY='sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
-
-const client=window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const message=document.getElementById('message');
-
-async function checkSession(){
-  const {data:{session},error}=await client.auth.getSession();
-
-  if(error){
-    message.textContent='Could not check your login. Please try again.';
-    return;
-  }
-
-  if(session){
-    window.location.replace('dashboard.html');
-  }
-}
-
-document.getElementById('signIn').addEventListener('click',async()=>{
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-
-  if(!email||!password){
-    message.textContent='Enter your email and password.';
-    return;
-  }
-
-  message.textContent='Signing in...';
-
-  const {error}=await client.auth.signInWithPassword({
-    email,password
-  });
-
-  if(error){
-    message.textContent=error.message;
-    return;
-  }
-
-  window.location.href='dashboard.html';
-});
-
-document.getElementById('signUp').addEventListener('click',async()=>{
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-
-  if(!email||!password){
-    message.textContent='Enter your email and password.';
-    return;
-  }
-
-  if(password.length<6){
-    message.textContent='Password must be at least 6 characters.';
-    return;
-  }
-
-  message.textContent='Creating account...';
-
-  const {data,error}=await client.auth.signUp({
-    email,
-    password,
-    options:{
-      emailRedirectTo:window.location.origin+
-        window.location.pathname.replace(/index\.html$/,'')+
-        'dashboard.html'
-    }
-  });
-
-  if(error){
-    message.textContent=error.message;
-    return;
-  }
-
-  message.textContent=data.session
-    ? 'Account created! Redirecting...'
-    : 'Account created! Check your email to confirm, then sign in.';
-  if(data.session){
-    window.location.href='dashboard.html';
-  }
-});
-
-checkSession();
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+
 </body>
 </html>
