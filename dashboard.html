@@ -370,20 +370,7 @@ document.body.style.visibility='hidden';
 protectDashboard();
 
 let currentPlan=[];
-  const {data:{session},error}=await supabaseClient.auth.getSession();
-
-  if(error || !session){
-    window.location.href='index.html';
-    return;
-  }
-
-  document.body.style.visibility='visible';
-}
-
-document.body.style.visibility='hidden';
-protectDashboard();
-);
-let currentPlan=[];
+  
 const daysNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const pools={
  body:{
