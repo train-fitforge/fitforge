@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITFORGE | Membership</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">FIT<span>FORGE</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="generator.html">Generator</a>
+      <a href="plans.html">My Plans</a>
+      <a class="active" href="membership.html">Membership</a>
+      <a href="login.html">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="page-header" style="text-align:center">
+    <div class="eyebrow">Choose your training experience</div>
+    <h1>FITFORGE <span class="green">Membership</span></h1>
+    <p>Start free and explore more ways to train.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card plan-card">
+      <div class="eyebrow">Get started</div>
+      <h2>Free</h2>
+      <div class="plan-price">$0 <small>/ forever</small></div>
+      <p>Everything you need to start building your routine.</p>
+      <ul class="list">
+        <li>Basic workout generator</li>
+        <li>Save workout plans</li>
+        <li>Multiple workout styles</li>
+        <li>Account dashboard</li>
+      </ul>
+      <a class="btn secondary" href="login.html">Get Started</a>
+    </div>
+
+    <div class="card plan-card" style="border-color:var(--green)">
+      <div class="eyebrow">Most popular</div>
+      <h2>Premium</h2>
+      <div class="plan-price">Coming soon</div>
+      <p>More tools to help organize your training.</p>
+      <ul class="list">
+        <li>Everything in Free</li>
+        <li>Advanced workout options</li>
+        <li>More training templates</li>
+        <li>Progress tracking tools</li>
+      </ul>
+      <button class="btn" type="button" disabled>Coming Soon</button>
+    </div>
+
+    <div class="card plan-card">
+      <div class="eyebrow">For dedicated athletes</div>
+      <h2>Pro</h2>
+      <div class="plan-price">Coming soon</div>
+      <p>More advanced training features for the future.</p>
+      <ul class="list">
+        <li>Everything in Premium</li>
+        <li>Advanced training insights</li>
+        <li>More customization</li>
+        <li>Additional planning tools</li>
+      </ul>
+      <button class="btn secondary" type="button" disabled>Coming Soon</button>
+    </div>
+  </div>
+
+  <p class="muted" style="text-align:center;margin-top:25px">
+    Premium and Pro are not available for purchase yet. No payment will be taken.
+  </p>
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> FITFORGE
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
