@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITFORGE | Account</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">FIT<span>FORGE</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="generator.html">Generator</a>
+      <a href="membership.html">Membership</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="form-card">
+    <div class="eyebrow">Welcome to FITFORGE</div>
+    <h1 id="formTitle">Create your account</h1>
+    <p class="muted" id="formDescription">Sign up to save your workouts and track your training.</p>
+
+    <form id="accountForm">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="At least 6 characters" minlength="6" required>
+      </div>
+
+      <button class="btn" id="submitButton" type="submit">Create Account</button>
+    </form>
+
+    <div class="status hidden" id="message"></div>
+
+    <p style="margin-top:22px;text-align:center">
+      <span class="muted" id="toggleText">Already have an account?</span>
+      <button type="button" class="btn secondary" id="toggleMode" style="padding:7px 12px;margin-left:5px">Sign In</button>
+    </p>
+  </div>
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> FITFORGE
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://wlyazaalftjyrgupjgpu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
+
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const form = document.getElementById('accountForm');
+const emailInput = document.getElementById('email');
+const passwordInput = document.getElementById('password');
+const submitButton = document.getElementById('submitButton');
+const message = document.getElementById('message');
+
+let isSignUp = true;
+
+function showMessage(text) {
+  message.textContent = text;
+  message.classList.remove('hidden');
+}
+
+function updateMode() {
+  document.getElementById('formTitle').textContent =
+    isSignUp ? 'Create your account' : 'Welcome back';
+
+  document.getElementById('formDescription').textContent =
+    isSignUp ? 'Sign up to save your workouts and track your training.' : 'Sign in to continue to FITFORGE.';
+
+  submitButton.textContent = isSignUp ? 'Create Account' : 'Sign In';
+  document.getElementById('toggleText').textContent =
+    isSignUp ? 'Already have an account?' : "Don't have an account?";
+
+  document.getElementById('toggleMode').textContent =
+    isSignUp ? 'Sign In' : 'Sign Up';
+
+  message.classList.add('hidden');
+}
+
+document.getElementById('toggleMode').addEventListener('click', () => {
+  isSignUp = !isSignUp;
+  updateMode();
+});
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  submitButton.disabled = true;
+  submitButton.textContent = 'Please wait...';
+  message.classList.add('hidden');
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  let result;
+
+  if (isSignUp) {
+    result = await client.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: window.location.origin + '/dashboard.html'
+      }
+    });
+  } else {
+    result = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+  }
+
+  submitButton.disabled = false;
+  submitButton.textContent = isSignUp ? 'Create Account' : 'Sign In';
+
+  if (result.error) {
+    showMessage(result.error.message);
+    return;
+  }
+
+  if (isSignUp && !result.data.session) {
+    showMessage('Account created! Check your email and click the confirmation link before signing in.');
+    return;
+  }
+
+  window.location.replace('dashboard.html');
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
