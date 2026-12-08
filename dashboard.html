@@ -1,653 +1,110 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101410">
-<title>FitForge — Your Workout Coach</title>
-<style>
-:root{--bg:#0c100e;--panel:#151c18;--panel2:#1b251f;--line:#29362e;--text:#f3f7f3;--muted:#a8b6ab;--green:#a6f36b;--green2:#d5ffb7;--orange:#ffbd75;--red:#ff8c86;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#203324 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
-button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;z-index:5;background:#0c100ee8;backdrop-filter:blur(14px);border-bottom:1px solid #263229}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em}.logo{width:34px;height:34px;border-radius:11px;background:var(--green);color:#101810;display:grid;place-items:center;font-weight:1000;font-size:19px}.navlinks{display:flex;gap:22px}.navlinks a{color:var(--muted);text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--green)}.pill{border:1px solid #40513f;border-radius:999px;padding:8px 13px;color:var(--green2);font-size:12px;font-weight:700}
-.hero{padding:65px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,70px);line-height:1.02;letter-spacing:-.055em;margin:14px 0 18px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);max-width:570px;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:850;background:var(--green);color:#10170e;box-shadow:0 7px 22px #a6f36b20}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);box-shadow:none}.hero-card{background:linear-gradient(145deg,#1b2b20,#121915);border:1px solid #354737;border-radius:25px;padding:24px;box-shadow:0 25px 80px #0005}.hero-card-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.hero-card h3{font-size:25px;margin:17px 0 6px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:22px}.stat{background:#0e1511;border:1px solid #2b3a2f;padding:13px;border-radius:13px}.stat strong{display:block;font-size:22px;color:var(--green)}.stat small{color:var(--muted);font-size:10px}
-section{padding:38px 0}.section-head{display:flex;justify-content:space-between;gap:15px;align-items:end;margin-bottom:20px}.section-head h2{font-size:30px;letter-spacing:-.04em;margin:5px 0}.section-head p{margin:0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.panel h3{margin:0 0 4px;font-size:19px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:12px;color:#c4d0c6;font-weight:750;margin-bottom:7px}.field select,.field input{width:100%;background:#0d1410;color:var(--text);border:1px solid #344338;border-radius:10px;padding:11px 12px;outline:none}.field select:focus,.field input:focus{border-color:var(--green)}.wide{grid-column:1/-1}.choice-row{display:flex;flex-wrap:wrap;gap:8px}.choice{background:#0d1410;border:1px solid #344338;color:var(--muted);border-radius:10px;padding:8px 11px;font-size:12px}.choice.active{background:#25391f;border-color:#86c65d;color:var(--green2)}.generate{width:100%;margin-top:18px;padding:14px}
-.tips{display:grid;gap:11px}.tip{display:flex;gap:12px;padding:13px;background:#101713;border:1px solid #26352b;border-radius:13px}.tipicon{width:30px;height:30px;border-radius:9px;background:#293b25;color:var(--green);display:grid;place-items:center;flex-shrink:0;font-weight:900}.tip b{display:block;font-size:13px}.tip span{color:var(--muted);font-size:11px}
-#results{display:none}.results-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.week{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:17px}.day{background:#101713;border:1px solid #2b3a30;border-radius:15px;padding:16px}.dayhead{display:flex;justify-content:space-between;gap:10px}.day h4{margin:0;font-size:15px}.tag{font-size:10px;color:var(--green);background:#263a21;border-radius:999px;padding:4px 8px;height:max-content}.day p{font-size:11px;color:var(--muted);margin:5px 0 12px}.exercise{border-top:1px solid #26332a;padding:9px 0;display:flex;justify-content:space-between;gap:12px;font-size:12px}.exercise span:last-child{color:var(--green2);white-space:nowrap;font-weight:750}.checkline{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:11px}.checkline input{accent-color:var(--green);width:16px;height:16px}.rest{color:var(--muted);font-size:12px;padding:15px 0}
-.result-actions{display:flex;gap:8px;flex-wrap:wrap}.smallbtn{background:#26352b;color:var(--green2);border:1px solid #40513f;border-radius:9px;padding:8px 11px;font-size:11px;font-weight:750}
-.progressbar{height:8px;background:#29362e;border-radius:99px;overflow:hidden;margin-top:10px}.progressbar div{height:100%;width:0;background:var(--green);transition:width .2s}
-.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.feature .symbol{font-size:21px}.feature h3{font-size:14px;margin:8px 0 4px}.feature p{font-size:11px;color:var(--muted);margin:0}
-.pricing{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pricecard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.pricecard.featured{border-color:#8fc65d;background:linear-gradient(145deg,#1b2b1c,#151c18)}.price{font-size:34px;font-weight:900;letter-spacing:-.04em;margin:8px 0}.price small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}.pricecard ul{padding-left:18px;color:var(--muted);font-size:12px;line-height:2}.soon{display:inline-block;background:#34452c;color:var(--green2);border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}
-footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.notice{background:#211b13;border:1px solid #57442b;color:#e8cda8;padding:13px 15px;border-radius:12px;font-size:11px;margin-top:18px}
-.empty{border:1px dashed #435344;border-radius:15px;padding:26px;text-align:center;color:var(--muted);font-size:13px}
-#account .panel{max-width:600px}
-#authMessage{margin-top:8px}
-#authStatus{color:var(--green2)}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:42px}.hero-card{max-width:520px}.grid{grid-template-columns:1fr}.navlinks{display:none}.week{grid-template-columns:1fr}.featuregrid{grid-template-columns:1fr 1fr}.pricing{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
-@media(max-width:430px){.wrap{padding:0 15px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.featuregrid{grid-template-columns:1fr}.hero h1{font-size:45px}.panel{padding:17px}}
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 245px;
-  height: 100vh;
-  background: #101713;
-  border-right: 1px solid #29362d;
-  padding: 28px 18px;
-  display: flex;
-  flex-direction: column;
-  z-index: 1000;
-}
-
-.sidebar-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #b5ff55;
-  font-size: 22px;
-  font-weight: 900;
-  margin-bottom: 45px;
-}
-
-.sidebar-label {
-  color: #77847a;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.sidebar-links {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.sidebar-links a {
-  color: #b9c5bc;
-  text-decoration: none;
-  padding: 13px;
-  border-radius: 9px;
-  font-size: 14px;
-}
-
-.sidebar-links a:hover {
-  background: #253629;
-  color: #b5ff55;
-}
-
-.sidebar-bottom {
-  margin-top: auto;
-}
-
-body {
-  padding-left: 245px;
-}
-
-@media(max-width:700px) {
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: relative;
-  }
-
-  .sidebar-brand {
-    margin-bottom: 20px;
-  }
-
-  .sidebar-links {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  body {
-    padding-left: 0;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITFORGE | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<aside class="sidebar">
-  <div class="sidebar-brand">
-    <div class="logo">F</div>
-    <span>FITFORGE</span>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">FIT<span>FORGE</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="generator.html">Generator</a>
+      <a href="plans.html">My Plans</a>
+      <a href="membership.html">Membership</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="page-header">
+    <div class="eyebrow">Your training headquarters</div>
+    <h1>Welcome to <span class="green">FITFORGE</span></h1>
+    <p id="accountEmail">Loading account...</p>
   </div>
 
-  <div class="sidebar-label">MENU</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🏋️</div>
+      <h3>Workout Generator</h3>
+      <p>Create a workout plan based on your goals and equipment.</p>
+      <a class="btn" href="generator.html" style="margin-top:18px">Create Workout</a>
+    </div>
 
-  <nav class="sidebar-links">
-    <a href="#home">⌂ Home</a>
-    <a href="#generator">⚡ Workout Generator</a>
-    <a href="#myPlans">▤ My Workouts</a>
-    <a href="#calendar">▦ Calendar</a>
-    <a href="#progression">↗ Progression</a>
-    <a href="#profile">♙ Profile</a>
-  </nav>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>My Plans</h3>
+      <p>View and manage your saved workout plans.</p>
+      <a class="btn" href="plans.html" style="margin-top:18px">View My Plans</a>
+    </div>
 
-  <div class="sidebar-bottom">
-    <div class="pill">TRAIN SMARTER</div>
-  </div>
-</aside>
-<main>
-<div class="wrap">
- <div class="hero" id="home">
-    <div><div class="eyebrow">Your goals. Your plan. Your pace.</div>
-      <h1>Build strength.<br><span>Forge progress.</span></h1>
-      <p>A simple workout coach that builds a weekly training plan around your goals, experience, available equipment, and schedule.</p>
-      <div class="actions"><a class="btn" href="#generator" style="text-decoration:none">Build my free plan ↗</a><a class="btn secondary" href="#features" style="text-decoration:none">Explore features</a></div>
-    </div>
-    <div class="hero-card"><div class="hero-card-top"><span>FITFORGE / YOUR TRAINING</span><span>● READY</span></div>
-      <h3>Make every session count.</h3><div style="color:var(--muted);font-size:12px">A plan that fits real life — from first workout to new personal best.</div>
-      <div class="statgrid"><div class="stat"><strong>7</strong><small>DAY SCHEDULE</small></div><div class="stat"><strong>6</strong><small>GOAL TYPES</small></div><div class="stat"><strong>0$</strong><small>TO GET STARTED</small></div></div>
-    </div>
-  </div>
-<section id="profile">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">YOUR ACCOUNT</div>
-      <h2>My Profile</h2>
-      <p id="profileEmail">Loading account...</p>
-    </div>
-    <button class="btn secondary" id="signOutBtn">Sign Out</button>
-  </div>
-</section>
-  <section id="generator">
-    <div class="section-head"><div><div class="eyebrow">Start here</div><h2>Your workout generator</h2><p>Choose your preferences and generate a plan in seconds.</p></div><span class="pill">FREE TOOL</span></div>
-    <div class="grid">
-      <div class="panel">
-        <h3>Build your training week</h3><p class="sub">No account needed. Your plan stays in this browser.</p>
-        <div class="formgrid">
-          <div class="field"><label for="goal">Main goal</label><select id="goal"><option value="strength">Build strength</option><option value="muscle">Build muscle</option><option value="fitness">General fitness</option><option value="athletic">Sports performance</option><option value="calisthenics">Calisthenics skills</option><option value="mobility">Mobility & flexibility</option></select></div>
-          <div class="field"><label for="level">Experience</label><select id="level"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
-          <div class="field"><label for="equipment">Available equipment</label><select id="equipment"><option value="body">Bodyweight only</option><option value="home">Home equipment (bands/dumbbells)</option><option value="gym">Full gym</option><option value="mixed">Mix of home and gym</option></select></div>
-          <div class="field">
-  <label>Which days can you work out?</label>
-  <div class="day-options">
-    <label><input type="checkbox" name="workoutDays" value="Monday"> Monday</label>
-    <label><input type="checkbox" name="workoutDays" value="Tuesday"> Tuesday</label>
-    <label><input type="checkbox" name="workoutDays" value="Wednesday"> Wednesday</label>
-    <label><input type="checkbox" name="workoutDays" value="Thursday"> Thursday</label>
-    <label><input type="checkbox" name="workoutDays" value="Friday"> Friday</label>
-    <label><input type="checkbox" name="workoutDays" value="Saturday"> Saturday</label>
-    <label><input type="checkbox" name="workoutDays" value="Sunday"> Sunday</label>
-  </div>
-</div>
-          <div class="field"><label for="duration">Time per workout</label><select id="duration"><option value="20">About 20 minutes</option><option value="30" selected>About 30 minutes</option><option value="45">About 45 minutes</option><option value="60">About 60 minutes</option></select></div>
-         <div class="field">
-  <label for="age">Your age</label>
-  <input id="age" type="number" min="13" max="100" step="1" placeholder="Enter your age" required>
-</div>
-          <div class="field wide"><label for="focus">Optional focus (e.g. push-ups, running, balance)</label><input id="focus" maxlength="70" placeholder="Add a skill or area to emphasize"></div>
-        </div>
-        <button class="btn generate" id="generate">Generate my workout plan ✦</button>
-        <div class="notice">This generator provides general fitness ideas, not medical or individualized clinical advice. Choose movements you can do safely, use controlled technique, and stop if you feel pain, dizziness, or unusual shortness of breath.</div>
-      </div>
-      <div class="panel">
-        <h3>How your plan is built</h3><p class="sub">A balanced starting point, adjusted to your choices.</p>
-        <div class="tips">
-          <div class="tip"><div class="tipicon">01</div><div><b>Matched to your goal</b><span>Strength, muscle, fitness, athletic ability, calisthenics, or mobility.</span></div></div>
-          <div class="tip"><div class="tipicon">02</div><div><b>Uses your equipment</b><span>Bodyweight, home gear, gym equipment, or a combination.</span></div></div>
-          <div class="tip"><div class="tipicon">03</div><div><b>Fits your schedule</b><span>Choose two to six training days and a session length.</span></div></div>
-          <div class="tip"><div class="tipicon">04</div><div><b>Tracks your sessions</b><span>Mark workouts complete and see your weekly progress on this device.</span></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-<section id="myPlans">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">Your saved workouts</div>
-      <h2>My Plans</h2>
-      <p>Your workouts saved to your FITFORGE account.</p>
-    </div>
-    <button class="btn secondary" id="refreshPlans">Refresh plans</button>
-  </div>
-
-  <div class="panel">
-    <div id="savedPlans" class="empty">
-      Sign in to see your saved workout plans.
-    </div>
-  </div>
-</section>
-  <section id="results">
-    <div class="section-head">
-  <div>
-    <div class="eyebrow">Your plan</div>
-    <h2 id="planTitle">Your training week</h2>
-    <p id="planSummary"></p>
-  </div>
-  <div class="result-actions">
-    <button class="smallbtn" id="savePlan">Save My Plan</button>
-    <button class="smallbtn" id="print">Print / Save PDF</button>
-    <button class="smallbtn" id="regenerate">Regenerate</button>
-  </div>
-</div>
-    <div class="panel">
-      <div class="results-top"><div><b>Weekly progress</b><div class="sub" id="progressText" style="margin:3px 0 0">0 of 0 sessions completed</div></div><span class="pill" id="progressPct">0%</span></div>
-      <div class="progressbar"><div id="progressFill"></div></div>
-      <div class="week" id="week"></div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="section-head"><div><div class="eyebrow">More than a list of exercises</div><h2>Tools to keep you moving</h2><p>Simple features for building a consistent routine.</p></div></div>
-    <div class="featuregrid">
-      <div class="feature"><div class="symbol">⚡</div><h3>Instant workout plans</h3><p>Generate a fresh weekly structure from your selected preferences.</p></div>
-      <div class="feature"><div class="symbol">📅</div><h3>Weekly schedule</h3><p>Training days and recovery days are laid out clearly.</p></div>
-      <div class="feature"><div class="symbol">✓</div><h3>Progress tracking</h3><p>Check off sessions and see your completion percentage.</p></div>
-      <div class="feature"><div class="symbol">🏋</div><h3>Multiple training styles</h3><p>Combine bodyweight, strength, gym, athletic, and mobility work.</p></div>
-      <div class="feature"><div class="symbol">🧭</div><h3>Level-aware options</h3><p>Exercise variations are selected based on experience level.</p></div>
-      <div class="feature"><div class="symbol">🔒</div><h3>Private by default</h3><p>No sign-up. Your checkmarks are stored locally in this browser.</p></div>
-    </div>
-  </section>
-
-<section id="plans">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">Simple membership idea</div>
-      <h2>Free to start. More to unlock.</h2>
-      <p>Premium is shown as a future offering; checkout is not connected yet.</p>
+    <div class="card">
+      <div class="card-icon">⭐</div>
+      <h3>Membership</h3>
+      <p>Explore the FITFORGE membership options.</p>
+      <a class="btn" href="membership.html" style="margin-top:18px">View Membership</a>
     </div>
   </div>
 
-  <div class="pricing">
-
-    <!-- FREE CARD -->
-    <div class="pricecard">
-      <span class="pill">FREE</span>
-      <div class="price">$0 <small>/ forever</small></div>
-      <ul>
-        <li>Workout generator</li>
-        <li>Weekly workout schedule</li>
-        <li>Progress checkmarks</li>
-        <li>Bodyweight and equipment options</li>
-      </ul>
-      <button class="btn secondary" onclick="document.querySelector('#generator').scrollIntoView({behavior:'smooth'})">
-        Start for free
-      </button>
-    </div>
-
-    <!-- PREMIUM CARD -->
-    <div class="pricecard featured">
-      <span class="soon">PREMIUM — COMING SOON</span>
-      <div class="price">$7.99 <small>/ month (example)</small></div>
-      <ul>
-        <li>Multi-week training programs</li>
-        <li>More goal-specific plans</li>
-        <li>Exercise swap suggestions</li>
-        <li>Expanded progress history</li>
-        <li>Automatic workout-specific warm-up generator</li>
-      </ul>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdfgkWxHNEVsu56FFfsnxsiAc3rlsTUs7nHQ4012N2C8rUDUg/viewform?usp=sharing" target="_blank">
-        Join the Premium waitlist
-      </a>
-    </div>
-
-    <!-- PREMIUM PRO CARD -->
-    <div class="pricecard">
-      <span class="pill">PRO — COMING SOON</span>
-      <div class="price">$14.99 <small>/ month (example)</small></div>
-      <ul>
-        <li>Everything in Premium</li>
-        <li>Choose your sport and position</li>
-        <li>In-season and off-season training plans</li>
-        <li>Sport-specific strength and conditioning</li>
-        <li>Speed, agility, and jumping workouts</li>
-        <li>Build custom weekly schedules</li>
-        <li>Turn your exercise list into a workout</li>
-        <li>Save and print your routines</li>
-      </ul>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfPJtmYO2HSYp9jExK5GbGW6ypy5W15JDub33s8Hv56BweCjA/viewform?usp=dialog" target="_blank">
-        Join the Pro waitlist
-      </a>
-    </div>
-
+  <div class="card" style="margin-top:25px">
+    <h3>Account</h3>
+    <p class="muted">Signed in as <strong id="accountEmail2">Loading...</strong></p>
+    <button class="btn danger" id="signOutButton" style="margin-top:18px">Sign Out</button>
+    <p class="status hidden" id="accountMessage"></p>
   </div>
-
-  <p id="premiumMsg" class="sub" style="margin:10px 0 0">
-    No payment is collected on this demo website.
-  </p>
-</section>
-</div>
-<section id="calendar">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">YOUR SCHEDULE</div>
-      <h2>Workout Calendar</h2>
-      <p>Keep track of your weekly training schedule.</p>
-    </div>
-  </div>
-  <div class="panel">
-    <h3>Your Training Week</h3>
-    <div id="calendarContent">
-      Your generated workout schedule will appear here.
-    </div>
-  </div>
-</section>
-
-<section id="progression">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">YOUR IMPROVEMENT</div>
-      <h2>Progression</h2>
-      <p>Track your completed workouts and progress.</p>
-    </div>
-  </div>
-  <div class="panel">
-    <h3>Your Workout Progress</h3>
-    <div id="progressionContent">
-      Generate a workout plan and complete workouts to track your progress.
-    </div>
-  </div>
-</section>
 </main>
-<footer><div class="wrap foot"><div><b style="color:var(--text);letter-spacing:.12em">FITFORGE</b><br>Train smart. Build steadily.</div><div>© <span id="year"></span> FitForge. Demo website.</div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const $=id=>document.getElementById(id);
 
+<footer class="footer">
+  © <span id="year"></span> FITFORGE
+</footer>
+
+<script>
 const SUPABASE_URL = 'https://wlyazaalftjyrgupjgpu.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-alert('Supabase connected and script started!');
-async function protectDashboard(){
-  const {data:{session},error}=await supabaseClient.auth.getSession();
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  if(error || !session){
-    window.location.href='index.html';
+async function loadAccount() {
+  const { data, error } = await client.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace('login.html');
     return;
   }
 
-  document.body.style.visibility='visible';
+  const email = data.session.user.email || 'Account';
+  document.getElementById('accountEmail').textContent = email;
+  document.getElementById('accountEmail2').textContent = email;
 }
 
-document.body.style.visibility='hidden';
-protectDashboard();
+document.getElementById('signOutButton').addEventListener('click', async () => {
+  const button = document.getElementById('signOutButton');
+  button.disabled = true;
+  button.textContent = 'Signing out...';
 
-let currentPlan=[];
-  
-const daysNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-const pools={
- body:{
-  push:[['Incline push-ups','2–3 × 6–12'],['Knee or standard push-ups','2–3 × 5–10'],['Pike push-ups (easy range)','2 × 4–8'],['Plank shoulder taps','2 × 8 each side']],
-  pull:[['Backpack rows (light load)','2–3 × 8–12'],['Prone Y-T raises','2 × 8 each shape'],['Reverse snow angels','2 × 10'],['Superman hold','2 × 15–25 sec']],
-  legs:[['Bodyweight squats','2–3 × 8–15'],['Reverse lunges','2 × 6–10 each leg'],['Glute bridges','2–3 × 10–15'],['Calf raises','2 × 12–20']],
-  core:[['Dead bugs','2 × 8 each side'],['Bird dogs','2 × 8 each side'],['Side plank','2 × 15–30 sec each'],['Front plank','2 × 15–40 sec']],
-  cardio:[['Brisk walk or easy jog','8–12 min'],['Marching in place','4 × 45 sec'],['Step-ups on a stable low step','2 × 8 each leg']],
-  mobility:[['Cat-cow','2 × 8'],['Hip flexor stretch','2 × 20 sec each'],['Open-book rotations','2 × 8 each'],['Ankle rocks','2 × 10 each']]
- },
- home:{
-  push:[['Dumbbell floor press','2–3 × 8–12'],['Incline push-ups','2 × 6–12'],['Light dumbbell shoulder press','2 × 8–10']],
-  pull:[['One-arm dumbbell row','2–3 × 8–12 each'],['Resistance-band rows','2 × 10–15'],['Band pull-aparts','2 × 12']],
-  legs:[['Goblet squat (light)','2–3 × 8–12'],['Dumbbell Romanian deadlift (light)','2 × 8–12'],['Glute bridges','2 × 12–15']],
-  core:[['Dead bugs','2 × 8 each side'],['Side plank','2 × 15–30 sec each'],['Bird dogs','2 × 8 each side']],
-  cardio:[['Brisk walk','10–15 min'],['Low-impact step jacks','3 × 30 sec'],['Marching in place','4 × 45 sec']],
-  mobility:[['Cat-cow','2 × 8'],['World’s greatest stretch','2 × 4 each'],['Thoracic rotations','2 × 8 each']]
- },
- gym:{
-  push:[['Machine chest press','2–3 × 8–12'],['Seated shoulder press machine','2 × 8–10'],['Cable triceps press-down (light)','2 × 10–12']],
-  pull:[['Seated cable row','2–3 × 8–12'],['Lat pulldown','2 × 8–12'],['Face pulls (light)','2 × 12']],
-  legs:[['Leg press (comfortable range)','2–3 × 8–12'],['Seated leg curl','2 × 10–12'],['Bodyweight split squat','2 × 6 each leg']],
-  core:[['Dead bugs','2 × 8 each side'],['Pallof press (light)','2 × 10 each side'],['Front plank','2 × 20–35 sec']],
-  cardio:[['Easy stationary bike','10–15 min'],['Incline treadmill walk','10–15 min'],['Elliptical at easy pace','10 min']],
-  mobility:[['Cat-cow','2 × 8'],['Hip flexor stretch','2 × 20 sec each'],['Thoracic rotations','2 × 8 each']]
- }
-};
-const skillExtras=[['Wall handstand hold (only if confident and safe)','3 × 10–20 sec'],['Scapular push-ups','2 × 8–12'],['Hollow body tuck hold','2 × 10–20 sec'],['Assisted squat hold','2 × 20 sec']];
-function shufflePick(arr,n){let a=[...arr].sort(()=>Math.random()-.5);return a.slice(0,Math.min(n,a.length))}
-function pickPool(eq,cat){let key=eq==='mixed'?(Math.random()<.5?'body':'home'):eq;return pools[key][cat]||pools.body[cat]}
-function buildSession(type,eq,level,goal,duration,age){
- let sets=level==='beginner'?2:level==='intermediate'?3:3;
- if(age<18)sets=Math.min(sets,2);
-if(age>=65)sets=Math.min(sets,2);
- let n=duration<=20?2:duration<=30?3:4;
- let cats=type==='Full body'?['legs','push','pull','core']:type==='Upper body'?['push','pull','core']:type==='Lower body'?['legs','core']:type==='Mobility & easy cardio'?['mobility','cardio']:['legs','push','pull','core'];
- if(goal==='mobility')cats=['mobility','mobility','core'];
- if(goal==='athletic')cats=['legs','push','core','cardio'];
- if(goal==='calisthenics')cats=['push','pull','core','legs'];
- let exercises=[];
- cats.forEach(c=>{let p=pickPool(eq,c);exercises.push(...shufflePick(p,c==='mobility'?2:1))});
- if(goal==='calisthenics'&&type!=='Mobility & easy cardio')exercises.push(...shufflePick(skillExtras,1));
- if(goal==='muscle'||goal==='strength'){
-  exercises=exercises.map(x=>[x[0],x[1].replace(/^2–3/,sets===2?'2':'3').replace(/^2 ×/,sets+' ×')]);
- }
- return exercises.slice(0,duration<=20?4:duration<=30?5:7);
-}
-function generate(){
-const goal=$('goal').value,
-level=$('level').value,
-eq=$('equipment').value,
-selectedDays=[...document.querySelectorAll('input[name="workoutDays"]:checked')].map(input=>input.value),
-days=selectedDays.length,
-duration=+$('duration').value,
-age=Number($('age').value),
-focus=$('focus').value.trim();
+  const { error } = await client.auth.signOut();
 
-if(days===0){
-  alert('Please select at least one workout day.');
-  return;
-}
-
-if (!Number.isInteger(age) || age < 13 || age > 100) {
-  alert("Please enter an age between 13 and 100.");
-  $('age').focus();
-  return;
-}
- const labels={strength:'Build strength',muscle:'Build muscle',fitness:'General fitness',athletic:'Sports performance',calisthenics:'Calisthenics skills',mobility:'Mobility & flexibility'};
- let templates;
- if(days===2)templates=['Full body','Full body'];
- if(days===3)templates=['Full body','Upper body','Lower body'];
- if(days===4)templates=['Upper body','Lower body','Full body','Mobility & easy cardio'];
- if(days===5)templates=['Upper body','Lower body','Full body','Upper body','Mobility & easy cardio'];
- if(days===6)templates=['Upper body','Lower body','Full body','Upper body','Lower body','Mobility & easy cardio'];
- let training=[];let t=0;
- for(let i=0;i<7;i++){
-  if(training.length<days && (days===7||[0,1,2,3,4,5,6].filter(x=>x<=i).length>0)){
-   if(days===2&&![0,4].includes(i))continue;
-   if(days===3&&![0,2,4].includes(i))continue;
-   if(days===4&&![0,1,3,5].includes(i))continue;
-   if(days===5&&![0,1,3,4,5].includes(i))continue;
-   if(days===6&&i===6)continue;
-   let type=templates[t++%templates.length];
-   training.push({day:daysNames[i],type,items:buildSession(type,eq,level,goal,duration,age)});
-  }
- }
- currentPlan=training;
- $('planTitle').textContent=labels[goal]+' plan';
- $('planSummary').textContent=`${days} training days · ${duration} minutes per session · ${level} level · ${eq==='body'?'bodyweight':eq==='home'?'home equipment':eq==='gym'?'gym':'mixed equipment'}`+(focus?` · Focus: ${focus}`:'');
- renderPlan();$('results').style.display='block';$('results').scrollIntoView({behavior:'smooth',block:'start'});
-}
-function renderPlan(){
- let completed=JSON.parse(localStorage.getItem('fitforge_done')||'{}');
- $('week').innerHTML='';
- currentPlan.forEach((d,i)=>{
-  const card=document.createElement('article');card.className='day';
-  const items=d.items.map(x=>`<div class="exercise"><span>${escapeHtml(x[0])}</span><span>${escapeHtml(x[1])}</span></div>`).join('');
-  const done=!!completed[d.day];
-  card.innerHTML=`<div class="dayhead"><h4>${d.day}</h4><span class="tag">${d.type}</span></div><p>Warm up 5 minutes · Rest 60–90 sec between sets</p>${items}<label class="checkline"><input type="checkbox" data-day="${d.day}" ${done?'checked':''}> Mark session complete</label>`;
-  $('week').appendChild(card);
- });
- document.querySelectorAll('[data-day]').forEach(el=>el.addEventListener('change',e=>{
-  let c=JSON.parse(localStorage.getItem('fitforge_done')||'{}');c[e.target.dataset.day]=e.target.checked;localStorage.setItem('fitforge_done',JSON.stringify(c));updateProgress();
- }));
- updateProgress();
-}
-function updateProgress(){
- let c=JSON.parse(localStorage.getItem('fitforge_done')||'{}');let n=currentPlan.filter(d=>c[d.day]).length,total=currentPlan.length,pct=total?Math.round(n/total*100):0;
- $('progressText').textContent=`${n} of ${total} sessions completed`;$('progressPct').textContent=pct+'%';$('progressFill').style.width=pct+'%';
-}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function savePlan(){
-  if(!currentPlan.length){
-    alert('Generate a workout plan first.');
+  if (error) {
+    button.disabled = false;
+    button.textContent = 'Sign Out';
+    const msg = document.getElementById('accountMessage');
+    msg.textContent = error.message;
+    msg.classList.remove('hidden');
     return;
   }
 
-  const {data:{user},error:userError}=await supabaseClient.auth.getUser();
-
-  if(userError||!user){
-    alert('Please sign in before saving a plan.');
-    return;
-  }
-
-  const {error}=await supabaseClient
-    .from('workout_plans')
-    .insert({
-      user_id:user.id,
-      title:$('planTitle').textContent,
-      plan:currentPlan,
-      completed_days:JSON.parse(localStorage.getItem('fitforge_done')||'{}')
-    });
-
-  if(error){
-    alert('Could not save plan: '+error.message);
-    return;
-  }
-
-  alert('Your workout plan has been saved!');
-  loadPlans();
-}
-
-async function loadPlans(){
-  const container=$('savedPlans');
-  const {data:{user}}=await supabaseClient.auth.getUser();
-
-  if(!user){
-    container.textContent='Sign in to see your saved workout plans.';
-    return;
-  }
-
-  container.textContent='Loading your plans...';
-
-  const {data,error}=await supabaseClient
-    .from('workout_plans')
-    .select('id,title,plan,completed_days,created_at')
-    .eq('user_id',user.id)
-    .order('created_at',{ascending:false});
-
-  if(error){
-    container.textContent='Could not load plans: '+error.message;
-    return;
-  }
-
-  container.replaceChildren();
-
-  if(!data.length){
-    container.textContent='You have no saved plans yet.';
-    return;
-  }
-
-  data.forEach(saved=>{
-    const card=document.createElement('div');
-    card.className='day';
-
-    const heading=document.createElement('h3');
-    heading.textContent=saved.title;
-
-    const loadButton=document.createElement('button');
-    loadButton.className='smallbtn';
-    loadButton.textContent='Load plan';
-    loadButton.addEventListener('click',()=>{
-      currentPlan=saved.plan;
-      $('planTitle').textContent=saved.title;
-      $('planSummary').textContent='Loaded from your saved plans.';
-      localStorage.setItem('fitforge_done',JSON.stringify(saved.completed_days||{}));
-      renderPlan();
-      $('results').style.display='block';
-      $('results').scrollIntoView({behavior:'smooth'});
-    });
-
-    const deleteButton=document.createElement('button');
-    deleteButton.className='smallbtn';
-    deleteButton.textContent='Delete';
-    deleteButton.addEventListener('click',()=>deletePlan(saved.id));
-
-    card.append(heading,loadButton,deleteButton);
-    container.appendChild(card);
-  });
-}
-
-async function deletePlan(id){
-  if(!confirm('Delete this saved plan?'))return;
-
-  const {data:{user}}=await supabaseClient.auth.getUser();
-  if(!user)return;
-
-  const {error}=await supabaseClient
-    .from('workout_plans')
-    .delete()
-    .eq('id',id)
-    .eq('user_id',user.id);
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
-  loadPlans();
-}
-$('generate').addEventListener('click',generate);
-$('savePlan').addEventListener('click',savePlan);
-$('refreshPlans').addEventListener('click',loadPlans);
-$('regenerate').addEventListener('click',generate);
-$('print').addEventListener('click',()=>window.print());
-
-
-
-
-
-alert('Dashboard JavaScript reached the account section!');
-function updateAuthDisplay(session){
-  if(!session){
-    window.location.href='index.html';
-    return;
-  }
-
-  $('profileEmail').textContent=session.user.email;
-}
-
-$('signOutBtn').addEventListener('click',async()=>{
-  $('signOutBtn').textContent='Signing out...';
-  $('signOutBtn').disabled=true;
-
-  const {error}=await supabaseClient.auth.signOut({scope:'local'});
-
-  if(error){
-    alert('Sign out failed: '+error.message);
-    $('signOutBtn').textContent='Sign Out';
-    $('signOutBtn').disabled=false;
-    return;
-  }
-
-  window.location.replace('index.html');
+  window.location.replace('login.html');
 });
 
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  updateAuthDisplay(session);
-});
-
-supabaseClient.auth.getSession().then(({data,error})=>{
-  if(error){
-    $('profileEmail').textContent='Error loading account: '+error.message;
-    return;
-  }
-
-  if(!data.session){
-    window.location.replace('index.html');
-    return;
-  }
-
-  $('profileEmail').textContent=data.session.user.email;
-}).catch(error=>{
-  $('profileEmail').textContent='Error: '+error.message;
-});
-
-$('year').textContent=new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
+loadAccount();
 </script>
+
 </body>
 </html>
