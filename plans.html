@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITFORGE | My Plans</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">FIT<span>FORGE</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="generator.html">Generator</a>
+      <a class="active" href="plans.html">My Plans</a>
+      <a href="membership.html">Membership</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="page-header">
+    <div class="eyebrow">Your saved training</div>
+    <h1>My <span class="green">Plans</span></h1>
+    <p>View, open, and manage your saved workouts.</p>
+  </div>
+
+  <div id="plansMessage" class="status">Loading your saved workouts...</div>
+  <div id="plansContainer" class="grid" style="margin-top:25px"></div>
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> FITFORGE
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://wlyazaalftjyrgupjgpu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const container = document.getElementById('plansContainer');
+const message = document.getElementById('plansMessage');
+
+function addText(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  parent.appendChild(element);
+  return element;
+}
+
+async function loadPlans() {
+  container.innerHTML = '';
+  message.textContent = 'Loading your saved workouts...';
+
+  const { data: sessionData, error: sessionError } = await client.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    window.location.replace('login.html');
+    return;
+  }
+
+  const { data: plans, error } = await client
+    .from('workout_plans')
+    .select('*')
+    .eq('user_id', sessionData.session.user.id)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    message.textContent = 'Could not load plans: ' + error.message;
+    return;
+  }
+
+  if (!plans || plans.length === 0) {
+    message.textContent = 'You have no saved workouts yet. Visit the Workout Generator to create one!';
+    return;
+  }
+
+  message.textContent = `You have ${plans.length} saved workout plan(s).`;
+
+  plans.forEach(plan => {
+    const card = document.createElement('div');
+    card.className = 'card plan-card';
+
+    addText(card, 'h3', plan.title || 'My Workout Plan');
+
+    const date = plan.created_at
+      ? new Date(plan.created_at).toLocaleDateString()
+      : 'Date unavailable';
+
+    addText(card, 'p', 'Created: ' + date, 'muted');
+
+    const exercises = document.createElement('div');
+    const days = Array.isArray(plan.plan) ? plan.plan : [];
+
+    days.forEach(day => {
+      addText(exercises, 'h4', day.day || 'Workout day');
+
+      (day.exercises || []).forEach(exercise => {
+        const details = `${exercise.name || 'Exercise'} — ${exercise.sets || 0} sets × ${exercise.reps || 'reps'}`;
+        addText(exercises, 'p', details, 'muted');
+      });
+    });
+
+    card.appendChild(exercises);
+
+    const actions = document.createElement('div');
+    actions.style.display = 'flex';
+    actions.style.gap = '10px';
+    actions.style.flexWrap = 'wrap';
+    actions.style.marginTop = '15px';
+
+    const openButton = document.createElement('button');
+    openButton.className = 'btn secondary';
+    openButton.textContent = 'Open Plan';
+    openButton.addEventListener('click', () => {
+      const details = card.querySelector('.plan-details');
+      if (details) {
+        details.classList.toggle('hidden');
+        openButton.textContent = details.classList.contains('hidden') ? 'Open Plan' : 'Close Plan';
+      }
+    });
+
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'btn danger';
+    deleteButton.textContent = 'Delete';
+    deleteButton.addEventListener('click', async () => {
+      if (!confirm('Delete this workout plan?')) return;
+
+      deleteButton.disabled = true;
+
+      const { error: deleteError } = await client
+        .from('workout_plans')
+        .delete()
+        .eq('id', plan.id)
+        .eq('user_id', sessionData.session.user.id);
+
+      if (deleteError) {
+        alert('Could not delete plan: ' + deleteError.message);
+        deleteButton.disabled = false;
+        return;
+      }
+
+      loadPlans();
+    });
+
+    actions.appendChild(openButton);
+    actions.appendChild(deleteButton);
+    card.appendChild(actions);
+
+    const details = document.createElement('div');
+    details.className = 'plan-details hidden';
+    details.style.marginTop = '15px';
+
+    // Show the exercises only when Open Plan is clicked.
+    details.appendChild(exercises);
+    card.appendChild(details);
+
+    container.appendChild(card);
+  });
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+loadPlans();
+</script>
+
+</body>
+</html>
