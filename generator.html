@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITFORGE | Workout Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">FIT<span>FORGE</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a class="active" href="generator.html">Generator</a>
+      <a href="plans.html">My Plans</a>
+      <a href="membership.html">Membership</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container section">
+  <div class="page-header">
+    <div class="eyebrow">Build your training plan</div>
+    <h1>Workout <span class="green">Generator</span></h1>
+    <p>Choose your preferences and create a workout plan.</p>
+  </div>
+
+  <div class="form-card" style="max-width:750px">
+    <form id="generatorForm">
+      <div class="form-group">
+        <label for="goal">Main fitness goal</label>
+        <select id="goal">
+          <option value="strength">Build strength</option>
+          <option value="muscle">Build muscle</option>
+          <option value="fitness">Improve general fitness</option>
+          <option value="calisthenics">Improve calisthenics skills</option>
+          <option value="endurance">Build endurance</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="experience">Experience level</label>
+        <select id="experience">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="equipment">Available equipment</label>
+        <select id="equipment">
+          <option value="bodyweight">Bodyweight only</option>
+          <option value="home">Home equipment</option>
+          <option value="gym">Full gym</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="days">Training days per week</label>
+        <select id="days">
+          <option value="2">2 days</option>
+          <option value="3" selected>3 days</option>
+          <option value="4">4 days</option>
+          <option value="5">5 days</option>
+          <option value="6">6 days</option>
+          <option value="7">7 days</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="minutes">Workout length</label>
+        <select id="minutes">
+          <option value="20">20 minutes</option>
+          <option value="30" selected>30 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60">60 minutes</option>
+        </select>
+      </div>
+
+      <button class="btn" type="submit" id="generateButton">Generate My Plan</button>
+    </form>
+  </div>
+
+  <section id="results" class="hidden" style="margin-top:35px">
+    <div class="card">
+      <div class="eyebrow">Your personalized plan</div>
+      <h2 id="planTitle">Your workout plan</h2>
+      <p class="muted" id="planSummary"></p>
+      <div id="workoutDays" style="margin-top:20px"></div>
+
+      <div class="form-group" style="margin-top:25px">
+        <label for="planName">Name this plan</label>
+        <input id="planName" type="text" value="My FITFORGE Workout Plan">
+      </div>
+
+      <button class="btn" id="saveButton" type="button">Save My Plan</button>
+      <p class="status hidden" id="saveMessage"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  © <span id="year"></span> FITFORGE
+</footer>
+
+<script>
+const SUPABASE_URL = 'https://wlyazaalftjyrgupjgpu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_8bOUHjTlr7EJNdPlf5Bjhw_X-DkZeSn';
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentPlan = [];
+
+const workoutPools = {
+  strength: {
+    bodyweight: [
+      ['Push-ups', 'Squats', 'Glute bridges', 'Plank'],
+      ['Reverse lunges', 'Pike push-ups', 'Dead bugs', 'Calf raises'],
+      ['Incline push-ups', 'Split squats', 'Bird dogs', 'Side plank']
+    ],
+    home: [
+      ['Dumbbell squats', 'Dumbbell rows', 'Push-ups', 'Plank'],
+      ['Dumbbell lunges', 'Shoulder press', 'Glute bridges', 'Dead bugs'],
+      ['Romanian deadlifts', 'Dumbbell floor press', 'Calf raises', 'Side plank']
+    ],
+    gym: [
+      ['Squats', 'Bench press', 'Seated rows', 'Plank'],
+      ['Leg press', 'Lat pulldown', 'Shoulder press', 'Dead bugs'],
+      ['Romanian deadlifts', 'Chest press', 'Cable rows', 'Side plank']
+    ]
+  },
+  muscle: {
+    bodyweight: [
+      ['Push-ups', 'Squats', 'Glute bridges', 'Pike push-ups'],
+      ['Lunges', 'Close-grip push-ups', 'Calf raises', 'Plank'],
+      ['Split squats', 'Incline push-ups', 'Superman holds', 'Dead bugs']
+    ],
+    home: [
+      ['Dumbbell press', 'Goblet squats', 'Dumbbell rows', 'Curls'],
+      ['Lunges', 'Shoulder press', 'Triceps extensions', 'Glute bridges'],
+      ['Romanian deadlifts', 'Floor press', 'Lateral raises', 'Calf raises']
+    ],
+    gym: [
+      ['Chest press', 'Leg press', 'Lat pulldown', 'Biceps curls'],
+      ['Squats', 'Shoulder press', 'Cable rows', 'Triceps pushdowns'],
+      ['Romanian deadlifts', 'Chest fly', 'Leg curls', 'Calf raises']
+    ]
+  },
+  fitness: {
+    bodyweight: [
+      ['Marching in place', 'Squats', 'Push-ups', 'Plank'],
+      ['Step-back lunges', 'Mountain climbers', 'Glute bridges', 'Bird dogs'],
+      ['Jumping jacks', 'Wall sits', 'Incline push-ups', 'Dead bugs']
+    ],
+    home: [
+      ['Dumbbell squats', 'Marching', 'Dumbbell rows', 'Plank'],
+      ['Lunges', 'Step-ups', 'Shoulder press', 'Dead bugs'],
+      ['Dumbbell deadlifts', 'Marching', 'Push-ups', 'Side plank']
+    ],
+    gym: [
+      ['Treadmill walk', 'Leg press', 'Chest press', 'Plank'],
+      ['Stationary bike', 'Lat pulldown', 'Lunges', 'Dead bugs'],
+      ['Elliptical', 'Cable rows', 'Squats', 'Side plank']
+    ]
+  },
+  calisthenics: {
+    bodyweight: [
+      ['Push-ups', 'Pike push-ups', 'Hollow hold', 'Squats'],
+      ['Wall handstand hold', 'Incline push-ups', 'Lunges', 'Dead bugs'],
+      ['Scapular push-ups', 'Pike shoulder taps', 'Glute bridges', 'Plank']
+    ],
+    home: [
+      ['Push-ups', 'Pike push-ups', 'Hollow hold', 'Squats'],
+      ['Wall handstand hold', 'Dumbbell rows', 'Lunges', 'Dead bugs'],
+      ['Scapular push-ups', 'Shoulder press', 'Glute bridges', 'Plank']
+    ],
+    gym: [
+      ['Push-ups', 'Pike push-ups', 'Lat pulldown', 'Squats'],
+      ['Wall handstand hold', 'Cable rows', 'Lunges', 'Dead bugs'],
+      ['Scapular push-ups', 'Shoulder press', 'Leg press', 'Plank']
+    ]
+  },
+  endurance: {
+    bodyweight: [
+      ['Marching in place', 'Step-back lunges', 'Jumping jacks', 'Plank'],
+      ['Fast feet', 'Squats', 'Mountain climbers', 'Dead bugs'],
+      ['High knees', 'Glute bridges', 'Step-ups', 'Side plank']
+    ],
+    home: [
+      ['Marching', 'Dumbbell squats', 'Step-ups', 'Plank'],
+      ['Fast feet', 'Lunges', 'Dumbbell rows', 'Dead bugs'],
+      ['Low-impact jacks', 'Glute bridges', 'Shoulder press', 'Side plank']
+    ],
+    gym: [
+      ['Treadmill walk', 'Bike', 'Leg press', 'Plank'],
+      ['Elliptical', 'Cable rows', 'Lunges', 'Dead bugs'],
+      ['Stationary bike', 'Lat pulldown', 'Squats', 'Side plank']
+    ]
+  }
+};
+
+function shuffle(array) {
+  return [...array].sort(() => Math.random() - 0.5);
+}
+
+function generatePlan() {
+  const goal = document.getElementById('goal').value;
+  const equipment = document.getElementById('equipment').value;
+  const experience = document.getElementById('experience').value;
+  const days = Number(document.getElementById('days').value);
+  const minutes = Number(document.getElementById('minutes').value);
+
+  const pool = workoutPools[goal][equipment];
+  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const selectedDays = shuffle(names).slice(0, days).sort((a,b) => names.indexOf(a) - names.indexOf(b));
+
+  const sets = experience === 'beginner' ? 2 : experience === 'intermediate' ? 3 : 4;
+  const reps = experience === 'beginner' ? '8–10' : experience === 'intermediate' ? '10–12' : '8–12';
+
+  currentPlan = selectedDays.map((day, index) => ({
+    day,
+    exercises: shuffle(pool[index % pool.length]).slice(0, 4).map(name => ({
+      name,
+      sets,
+      reps
+    }))
+  }));
+
+  document.getElementById('planTitle').textContent = goal.charAt(0).toUpperCase() + goal.slice(1) + ' Plan';
+  document.getElementById('planSummary').textContent =
+    `${days} training days per week · ${minutes} minutes per workout · ${experience} level`;
+
+  const container = document.getElementById('workoutDays');
+  container.innerHTML = '';
+
+  currentPlan.forEach(day => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.marginTop = '15px';
+
+    const heading = document.createElement('h3');
+    heading.textContent = day.day;
+    card.appendChild(heading);
+
+    const list = document.createElement('ul');
+    list.className = 'list';
+
+    day.exercises.forEach(exercise => {
+      const item = document.createElement('li');
+      item.textContent = `${exercise.name} — ${exercise.sets} sets × ${exercise.reps} reps`;
+      list.appendChild(item);
+    });
+
+    card.appendChild(list);
+    container.appendChild(card);
+  });
+
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('saveMessage').classList.add('hidden');
+}
+
+document.getElementById('generatorForm').addEventListener('submit', event => {
+  event.preventDefault();
+  generatePlan();
+});
+
+document.getElementById('saveButton').addEventListener('click', async () => {
+  const message = document.getElementById('saveMessage');
+  const button = document.getElementById('saveButton');
+
+  if (!currentPlan.length) return;
+
+  button.disabled = true;
+  button.textContent = 'Saving...';
+
+  try {
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+      message.textContent = 'Please sign in before saving a plan.';
+      message.classList.remove('hidden');
+      return;
+    }
+
+    const title = document.getElementById('planName').value.trim() || 'My Workout Plan';
+
+    const { error: saveError } = await client
+      .from('workout_plans')
+      .insert({
+        user_id: data.session.user.id,
+        title,
+        plan: currentPlan,
+        completed_days: []
+      });
+
+    if (saveError) throw saveError;
+
+    message.textContent = 'Your workout plan has been saved!';
+    message.classList.remove('hidden');
+  } catch (error) {
+    message.textContent = 'Could not save plan: ' + error.message;
+    message.classList.remove('hidden');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Save My Plan';
+  }
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
